@@ -203,6 +203,7 @@
     "checksTitle": "O que verificamos",
     "limitsLabel": "Limites de atuação:",
     "galleryLabel": "Fotografias de {title}",
-    "galleryAlt": "{title}: fotografia {n} de trabalho executado pela VART Soluções"
+    "galleryAlt": "{title}: fotografia {n} de trabalho executado pela VART Soluções",
+    "inCity": "em Luanda"
   }
 }

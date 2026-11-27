@@ -60,7 +60,7 @@ export function siteGraph(locale: string, ctx: GraphContext) {
             itemOffered: {
               '@type': 'Service',
               name: ctx.serviceName(s.id),
-              url: `${absoluteUrl(locale, '/servicos')}#${s.slug}`,
+              url: absoluteUrl(locale, `/servicos/${s.slug}`),
               provider: { '@id': ORG_ID },
               areaServed: { '@type': 'City', name: 'Luanda' },
             },

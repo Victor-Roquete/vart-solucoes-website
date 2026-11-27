@@ -11,7 +11,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/utils';
 import { BrandCard } from '@/components/ui/BrandCard';
 import { SITE_NAME } from '@/lib/constants';
-import { pageSeo } from '@/lib/seo';
+import { localizedPath, pageSeo } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbList } from '@/lib/schema';
 
@@ -145,7 +145,12 @@ export default async function ServicosPage({ params }: Props) {
                                 {ts(`items.${service.id}.tagline`)}
                               </p>
                               <h3 className='mt-3 text-2xl font-extrabold text-ink md:text-3xl'>
-                                {title}
+                                <a
+                                  href={localizedPath(locale, `/servicos/${service.slug}`)}
+                                  className='transition-colors duration-300 hover:text-brand-700'
+                                >
+                                  {title}
+                                </a>
                               </h3>
                               <p className='mt-3 leading-relaxed text-muted'>
                                 {ts(`items.${service.id}.description`)}
