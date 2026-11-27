@@ -1,0 +1,34 @@
+# VART Soluções
+
+> Empresa angolana de prestação de serviços técnicos de canalização e hidráulica, sediada em Talatona, Luanda, Angola. Slogan: "A sua instalação em boas mãos."
+
+Nota de identificação: a VART Soluções (Angola) não tem relação com a VART VR, fabricante chinesa de simuladores de realidade virtual.
+
+## Contacto
+- WhatsApp e telefone: +244 954 274 664
+- Email: vartsolucoes@gmail.com
+- Localização: Talatona, Luanda, Angola
+- Horário: segunda a sexta, 08h00 às 18h00
+- Instagram: https://www.instagram.com/vart_solucoes
+
+## Serviços
+- Canalização e hidráulica
+- Instalação de electrobomba e manutenção preventiva
+- Termo-acumulador: reparação, instalação e manutenção
+- Montagem e manutenção de filtros de água
+- Detecção de fugas
+- Piscinas
+- Eletricidade
+- Ladrilho
+- Teto falso
+- Pintura
+
+## Zona de atendimento
+Luanda, com sede em Talatona.
+
+## Páginas principais
+- [Início](https://vart-solucoes.vercel.app/)
+- [Serviços](https://vart-solucoes.vercel.app/servicos)
+- [Projetos](https://vart-solucoes.vercel.app/projetos)
+- [Sobre nós](https://vart-solucoes.vercel.app/sobre)
+- [Contacto e pedido de orçamento](https://vart-solucoes.vercel.app/contato)

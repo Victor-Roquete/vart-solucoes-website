@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { VartSymbol } from '@/components/brand/VartSymbol';
 
@@ -22,10 +23,15 @@ export function Logo({
   href = '/',
   compact = false,
 }: LogoProps) {
+  const t = useTranslations('common');
   const content = (
     <span className='flex items-center gap-3'>
       <VartSymbol
-        className={cn('h-9 w-9 shrink-0 transition-transform duration-500 group-hover:rotate-90 md:h-10 md:w-10', className)}
+        className={cn(
+          'h-9 w-9 shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 md:h-10 md:w-10',
+          tone === 'dark' ? 'text-brand-900' : 'text-white',
+          className
+        )}
         idSuffix={tone}
       />
       <span className='flex flex-col leading-none'>
@@ -41,7 +47,7 @@ export function Logo({
           <span
             className={cn(
               'mt-1 text-[9px] font-semibold uppercase tracking-[0.34em] md:text-[10px]',
-              tone === 'dark' ? 'text-muted' : 'text-white/70'
+              tone === 'dark' ? 'text-brand-900' : 'text-white'
             )}
           >
             Soluções
@@ -58,7 +64,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label='VART Soluções — página inicial'
+      aria-label={t('aria.homeLink')}
       className='group inline-flex'
     >
       {content}

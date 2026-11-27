@@ -21,6 +21,14 @@ export interface Service {
   imageAlt: string;
   href: string;
   featured?: boolean;
+  /** Área que agrupa o serviço em /servicos (ex.: Hidráulica). */
+  category: string;
+  /** Fotografias reais adicionais do serviço. */
+  gallery?: string[];
+  /** Pontos que verificamos neste serviço (lista «O que verificamos»). */
+  checks?: string[];
+  /** Limites de atuação do serviço, em linguagem simples. */
+  limits?: string;
 }
 
 export interface Project {
@@ -34,6 +42,8 @@ export interface Project {
   image: string;
   imageAlt: string;
   featured?: boolean;
+  /** Fotografias reais da obra (página /projetos/<slug>). */
+  gallery?: string[];
 }
 
 export interface ShowcaseSlide {
@@ -73,4 +83,19 @@ export interface CompanyInfo {
   serviceAreas: string[];
   socials: SocialLink[];
   mapEmbedUrl: string;
+}
+
+export interface HeroSlide {
+  id: string;
+  image: string;
+  href: string;
+  /** Onde aparece: fotos verticais de baixa resolução ficam só em 'mobile'. */
+  show: 'all' | 'mobile' | 'desktop';
+  /** 'portrait': em desktop mostra a foto vertical nítida sobre fundo desfocado. */
+  layout?: 'cover' | 'portrait';
+  /** Dimensões reais da foto (só layout 'portrait'); por defeito 720x1600. */
+  width?: number;
+  height?: number;
+  /** object-position CSS (ponto focal), ex.: '50% 40%'. */
+  focus?: string;
 }
