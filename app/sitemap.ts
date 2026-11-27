@@ -1,34 +1,28 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
-import { projects } from '@/data/projects';
 
-const routes = [
-  '/',
-  '/servicos',
-  '/projetos',
-  '/sobre',
-  '/contato',
-  ...projects.map((p) => `/projetos/${p.slug}`),
-];
+const ROUTES = ['/', '/servicos', '/projetos', '/sobre', '/contato'];
 
-/** URL absoluto de uma rota num idioma (português sem prefixo). */
-function urlFor(locale: string, route: string): string {
+function urlFor(locale: string, path: string): string {
   const prefix = locale === routing.defaultLocale ? '' : `/${locale}`;
-  const path = route === '/' ? (prefix ? '' : '/') : route;
-  return `${SITE_URL}${prefix}${path}`;
+  const suffix = path === '/' ? '' : path;
+  return `${SITE_URL}${prefix}${suffix}`;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.flatMap((route) => {
-    const languages = Object.fromEntries(
-      routing.locales.map((locale) => [locale, urlFor(locale, route)])
-    );
-    return routing.locales.map((locale) => ({
-      url: urlFor(locale, route),
-      changeFrequency: route === '/' ? ('weekly' as const) : ('monthly' as const),
-      priority: route === '/' ? 1 : 0.7,
-      alternates: { languages },
-    }));
-  });
+  const now = new Date();
+  return ROUTES.flatMap((path) =>
+    routing.locales.map((locale) => ({
+      url: urlFor(locale, path),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: path === '/' ? 1 : 0.7,
+      alternates: {
+        languages: Object.fromEntries(
+          routing.locales.map((l) => [l, urlFor(l, path)])
+        ),
+      },
+    }))
+  );
 }

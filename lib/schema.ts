@@ -27,7 +27,7 @@ export function siteGraph(locale: string, ctx: GraphContext) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'HomeAndConstructionBusiness',
+        '@type': ['HomeAndConstructionBusiness', 'Plumber', 'Electrician'],
         '@id': ORG_ID,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
